@@ -1,0 +1,27 @@
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  /* #00823F : conforme WCAG AA sur blanc (4,92:1) */
+  color: var(--green-700);
+  font-weight: 700;
+  font-size: 0.92rem;
+  transition: color 0.2s ease;
+}
+
+.link:hover {
+  color: var(--green-800);
+}
+
+.arrow {
+  font-size: 0.95rem;
+  transition: transform 0.2s ease;
+}
+
+.link:hover .arrow {
+  transform: translateX(3px);
+}

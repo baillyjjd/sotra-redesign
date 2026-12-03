@@ -1,0 +1,173 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: box-shadow 0.25s ease;
+}
+
+.scrolled {
+  box-shadow: var(--shadow-header);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: 76px;
+}
+
+.nav ul {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 2rem);
+  list-style: none;
+}
+
+.nav a,
+.nav button {
+  position: relative;
+  display: inline-block;
+  padding: 0.35rem 0;
+  font-weight: 600;
+  font-size: 0.94rem;
+  white-space: nowrap;
+  color: var(--ink-700);
+  text-decoration: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.nav a:hover,
+.nav button:hover {
+  color: var(--green-700);
+}
+
+.active,
+.active:hover {
+  color: var(--green-700);
+}
+
+.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--green-600);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.burger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink-900);
+  cursor: pointer;
+}
+
+.burger svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* ----- Menu mobile ----- */
+.mobileMenu {
+  position: fixed;
+  top: var(--header-h);
+  left: 0;
+  right: 0;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  box-shadow: var(--shadow-header);
+  padding: 0.5rem var(--gutter) 1.5rem;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.mobileMenu.open {
+  opacity: 1;
+  transform: none;
+}
+
+.mobileMenu ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.mobileMenu ul a,
+.mobileMenu ul button {
+  display: block;
+  width: 100%;
+  padding: 0.85rem 0.2rem;
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--ink-700);
+  text-decoration: none;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.mobileMenu ul a:hover,
+.mobileMenu ul button:hover {
+  color: var(--green-700);
+}
+
+.mobileMenu ul li:last-child a,
+.mobileMenu ul li:last-child button {
+  border-bottom: 0;
+}
+
+.mobileCta {
+  width: 100%;
+  margin-top: 0.6rem;
+}
+
+/* ----- Points de rupture ----- */
+@media (max-width: 1159px) {
+  .nav {
+    display: none;
+  }
+
+  .burger {
+    display: inline-flex;
+  }
+
+  .mobileMenu {
+    display: block;
+  }
+}
+
+@media (min-width: 1160px) {
+  .mobileMenu {
+    display: none;
+  }
+}
+
+@media (max-width: 540px) {
+  .headerCta {
+    display: none;
+  }
+}

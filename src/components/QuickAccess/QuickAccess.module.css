@@ -1,0 +1,73 @@
+.section {
+  padding-bottom: clamp(2.6rem, 5vw, 4.2rem);
+}
+
+.grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 1.8vw, 1.5rem);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  background: var(--surface);
+  border: 1px solid rgba(22, 33, 28, 0.05);
+  border-radius: 20px;
+  box-shadow: var(--shadow-soft);
+  padding: 1.4rem 1.5rem 1.5rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card);
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+}
+
+.iconBox {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--green-050);
+  color: var(--green-700);
+  display: grid;
+  place-items: center;
+}
+
+.iconBox svg {
+  width: 26px;
+  height: 26px;
+}
+
+.cardTitle {
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--ink-900);
+}
+
+/* Lien d'action collé en bas de carte */
+.card > button:last-child {
+  margin-top: auto;
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

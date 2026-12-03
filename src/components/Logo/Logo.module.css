@@ -1,0 +1,47 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.emblem {
+  width: 42px;
+  height: 42px;
+  display: block;
+}
+
+.wordmark {
+  position: relative;
+  font-weight: 800;
+  font-size: 1.45rem;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: var(--ink-900);
+  padding-bottom: 0.2rem;
+}
+
+/* Swoosh vert sous la fin du wordmark, clin d'œil au mouvement */
+.wordmark::after {
+  content: '';
+  position: absolute;
+  left: 54%;
+  bottom: -2px;
+  width: 44%;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--green-600);
+  transform: rotate(-2deg);
+}
+
+@media (max-width: 560px) {
+  .emblem {
+    width: 38px;
+    height: 38px;
+  }
+
+  .wordmark {
+    font-size: 1.3rem;
+  }
+}

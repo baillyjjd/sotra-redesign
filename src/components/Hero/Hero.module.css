@@ -1,0 +1,204 @@
+.hero {
+  position: relative;
+  padding: clamp(2rem, 4.5vw, 3.6rem) 0 clamp(2.4rem, 5vw, 4rem);
+}
+
+/* ----- Motifs décoratifs ----- */
+.decoRoute {
+  position: absolute;
+  top: -34px;
+  left: -40px;
+  width: clamp(240px, 30vw, 400px);
+  height: auto;
+  pointer-events: none;
+}
+
+.decoDots {
+  position: absolute;
+  right: max(1vw, 10px);
+  bottom: -10px;
+  width: 140px;
+  height: 110px;
+  background-image: radial-gradient(rgba(0, 154, 77, 0.32) 1.4px, transparent 1.5px);
+  background-size: 13px 13px;
+  pointer-events: none;
+}
+
+/* ----- Grille en trois zones ----- */
+.grid {
+  position: relative;
+  display: grid;
+  /* Colonne texte élargie pour garder les deux CTA côte à côte (408 px nécessaires) */
+  grid-template-columns: minmax(300px, 416px) minmax(0, 1fr) minmax(280px, 320px);
+  gap: clamp(1.4rem, 2.5vw, 2.1rem);
+  align-items: center;
+}
+
+/* ----- Colonne texte ----- */
+.intro {
+  padding-block: 0.5rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--green-050);
+  /* #0B6B38 : conforme WCAG AA sur fond vert pâle (6,04:1) */
+  color: var(--green-800);
+  border-radius: 999px;
+  padding: 0.55rem 1.1rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.badgeDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--green-600);
+  box-shadow: 0 0 0 4px rgba(0, 154, 77, 0.16);
+}
+
+.title {
+  margin-top: 1.15rem;
+  font-size: clamp(2.3rem, 3.4vw + 0.7rem, 3.4rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.022em;
+  color: var(--ink-900);
+}
+
+.accent {
+  display: block;
+  color: var(--green-600);
+}
+
+.description {
+  margin-top: 1.05rem;
+  max-width: 40ch;
+  color: var(--ink-500);
+  font-size: 1.03rem;
+  line-height: 1.72;
+}
+
+.ctas {
+  margin-top: 1.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* ----- Visuel principal : le bus articulé ----- */
+.media {
+  margin: 0;
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.media img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ----- Carte « Voyagez simplement » ----- */
+.steps {
+  position: relative;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 1.7rem 1.6rem 1.5rem;
+}
+
+/* Grille de points discrète en bas de carte */
+.steps::after {
+  content: '';
+  position: absolute;
+  right: 18px;
+  bottom: 16px;
+  width: 84px;
+  height: 62px;
+  background-image: radial-gradient(rgba(0, 154, 77, 0.26) 1.3px, transparent 1.4px);
+  background-size: 12px 12px;
+  pointer-events: none;
+}
+
+.stepsTitle {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.9rem;
+}
+
+.stepsList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.stepsList li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 0.8rem 0;
+}
+
+.stepsList li + li {
+  border-top: 1px solid var(--border);
+}
+
+.stepsList li:first-child {
+  padding-top: 0.2rem;
+}
+
+.stepNumber {
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--green-600);
+}
+
+.stepText {
+  padding-top: 0.35rem;
+  font-weight: 600;
+  font-size: 0.97rem;
+  line-height: 1.5;
+  color: var(--ink-900);
+}
+
+/* ----- Responsive ----- */
+@media (max-width: 1180px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr) minmax(270px, 330px);
+  }
+
+  .media {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .media {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .decoRoute {
+    display: none;
+  }
+
+  .steps::after {
+    display: none;
+  }
+}

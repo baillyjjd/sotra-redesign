@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Refonte moderne du site web de la SOTRA — Société des Transports Abidjanais. Votre mobilité au quotidien."
+    />
+    <title>SOTRA — Votre mobilité au quotidien</title>
+
+    <!-- Police principale : démarrage du téléchargement en parallèle du CSS (subset latin, couvre le français) -->
+    <link
+      rel="preload"
+      href="/src/assets/fonts/manrope-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <!-- Open Graph (informations exactes du site ; og:url et l'URL absolue de og:image
+         dépendent du domaine final, à renseigner au déploiement) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SOTRA" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content="SOTRA — Votre mobilité au quotidien" />
+    <meta
+      property="og:description"
+      content="Refonte moderne du site web de la SOTRA — Société des Transports Abidjanais. Votre mobilité au quotidien."
+    />
+    <meta property="og:image" content="/og-sotra.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Bus articulé Lémergent de la SOTRA, destination Treichville, avec l'identité SOTRA"
+    />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SOTRA — Votre mobilité au quotidien" />
+    <meta
+      name="twitter:description"
+      content="Refonte moderne du site web de la SOTRA — Société des Transports Abidjanais. Votre mobilité au quotidien."
+    />
+    <meta name="twitter:image" content="/og-sotra.jpg" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
